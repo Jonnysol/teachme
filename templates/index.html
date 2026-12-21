@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encyclopedia</title>
+<meta name="description" content="Interactive lessons on robotics, vision and making, from first principles to the frontier, with a short shelf of the best videos, papers and docs on each topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#0e1116,#eef1f4);--mute:light-dark(#5b6470,#9aa3ad);--line:light-dark(#e2e6ea,#262b32);--soft:light-dark(#ecf8fd,#0e2833);--blue:#00b7f0;--bink:light-dark(#0072a3,#5fd3ff);--card:light-dark(#f5f6f7,#15181d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(38px,6vw,64px);line-height:1;letter-spacing:-.025em;margin:0 0 14px}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:19px;color:var(--mute);max-width:58ch}
+.stat{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--mute);margin-top:18px}
+.stat b{color:var(--ink);font-weight:500}
+.feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;text-decoration:none;background:var(--card);border-radius:16px;padding:clamp(14px,2vw,22px);transition:background .2s}
+.feature:hover{background:var(--soft)}
+.feature img{width:100%;height:auto;display:block;border-radius:10px;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}}
+.meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;margin-top:6px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.lcard{text-decoration:none;background:var(--card);border-radius:14px;padding:12px;display:block}
+.lcard:hover{background:var(--soft)}
+.lcard img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.track{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px);margin-top:clamp(24px,3vw,40px)}
+.track:first-child{border-top:0;margin-top:0;padding-top:0}
+.thead{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.prog{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--mute);white-space:nowrap}
+.prog i{display:inline-block;width:80px;height:6px;border-radius:3px;background:var(--card);vertical-align:middle;margin-left:8px;position:relative;overflow:hidden}
+.prog i s{position:absolute;inset:0 auto 0 0;background:var(--blue);text-decoration:none}
+.items{display:grid;gap:10px;margin-top:16px}
+.item{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--card);border-radius:12px;padding:14px 16px}
+.item.done{opacity:.55}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr) auto}.item .k{grid-column:1/-1}}
+.k{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.35;color:var(--mute)}
+.k b{display:block;color:var(--ink);font-weight:500;text-transform:capitalize}
+.item h3 a{text-decoration:none}
+.item h3 a:hover{text-decoration:underline}
+.src{font-size:14px;color:var(--mute);margin:0 0 6px}
+.why{font-size:15.5px;margin:0}
+.start{font-size:14.5px;color:var(--bink);margin:6px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--bink);margin-left:6px;vertical-align:2px}
+.chk{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:transparent;font-size:18px;padding:0}
+.chk[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
+.q{border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+.q .src{margin-bottom:4px}
+.empty{color:var(--mute);display:none;margin-top:14px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1 id="title"></h1>
+ <p class="lede" id="lede"></p>
+ <p class="stat" id="stat"></p>
+</div></header>
+
+<section class="band" style="padding-top:0" aria-label="Lessons"><div class="wrap" id="lessons"></div></section>
+
+<div class="bar"><div class="wrap">
+ <input type="search" id="q" placeholder="Search everything" aria-label="Search">
+ <div id="kinds" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+</div></div>
+
+<main class="band"><div class="wrap">
+ <div id="tracks"></div>
+ <p class="empty" id="empty">Nothing matches.</p>
+ <section class="track" aria-labelledby="qh">
+  <h2 id="qh">Lessons to build next</h2>
+  <p class="mute" style="color:var(--mute)">Each one becomes a lesson the next time this work is on the bench.</p>
+  <div class="queue" id="queue"></div>
+ </section>
+</div></main>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='teachme-done';let done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify([...done]));
+$('title').textContent=D.title;$('lede').textContent=D.lede;
+const tracks=D.tracks.filter(t=>D.shelves[t]).map(t=>D.shelves[t]);
+const lessonShelves=D.lessons.map(l=>D.shelves[l.shelf]).filter(Boolean).map(s=>({...s,lesson:true}));
+const all=[...lessonShelves,...tracks];
+const items=all.flatMap(s=>s.items);
+const trackName=id=>(D.shelves[id]||{}).name||id;
+
+/* lessons */
+const [first,...rest]=[...D.lessons].sort((a,b)=>b.date.localeCompare(a.date));
+let lh='';
+if(first)lh+=`<a class="feature" href="lessons/${first.slug}/"><img src="lessons/${first.slug}/${first.thumb}" alt="" width="720" height="450"><div><p class="meta">Newest lesson · ${first.minutes} min · ${first.date}</p><h2>${esc(first.title)}</h2><p>${esc(first.line)}</p><span class="go">Start the lesson</span></div></a>`;
+if(rest.length)lh+=`<div class="lgrid">${rest.map(l=>`<a class="lcard" href="lessons/${l.slug}/"><img src="lessons/${l.slug}/${l.thumb}" alt="" loading="lazy"><p class="meta">${l.minutes} min · ${l.date}</p><h3>${esc(l.title)}</h3><p style="font-size:15px;margin:0">${esc(l.line)}</p></a>`).join('')}</div>`;
+$('lessons').innerHTML=lh;
+
+/* filters */
+const kinds=[...new Set(items.map(i=>i.kind))];let kind='all',query='';
+$('kinds').innerHTML=['all',...kinds].map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${k==='all'?'All':k[0].toUpperCase()+k.slice(1)+'s'}</button>`).join('');
+$('kinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;[...$('kinds').children].forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
+$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
+
+function itemHTML(it,i){const isNew=it.added&&(Date.now()-Date.parse(it.added))<21*864e5;const d=done.has(it.url);
+ return `<div class="item${d?' done':''}"><div class="k"><b>${esc(it.kind)}</b>${esc(it.length||'')}</div><div><h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>${i===0?'<span class="tag">Start here</span>':''}${isNew?'<span class="tag">New</span>':''}</h3><p class="src">${esc(it.source)}${it.year?' · '+it.year:''}${it.level?' · '+esc(it.level):''}</p><p class="why">${esc(it.why)}</p>${it.start?`<p class="start">Start: ${esc(it.start)}</p>`:''}</div><button class="chk" type="button" data-u="${esc(it.url)}" aria-pressed="${d}" aria-label="Mark done: ${esc(it.title)}">✓</button></div>`;}
+function render(){let shown=0;
+ $('tracks').innerHTML=all.map(s=>{const its=s.items.filter(it=>(kind==='all'||it.kind===kind)&&(!query||[it.title,it.source,it.why,it.start,s.name].join(' ').toLowerCase().includes(query)));
+  if(!its.length)return'';shown+=its.length;const n=s.items.filter(it=>done.has(it.url)).length;
+  return `<section class="track" id="t-${s.id}"><div class="thead"><h2>${esc(s.name)}</h2><span class="prog">${n} of ${s.items.length} done<i><s style="width:${100*n/s.items.length}%"></s></i></span></div><p style="color:var(--mute)">${esc(s.why)}</p><div class="items">${its.map((it,i)=>itemHTML(it,s.items.indexOf(it))).join('')}</div></section>`;}).join('');
+ $('empty').style.display=shown?'none':'block';
+ $('stat').innerHTML=`<b>${D.lessons.length}</b> lesson${D.lessons.length>1?'s':''} · <b>${items.length}</b> picks · <b>${items.filter(i=>done.has(i.url)).length}</b> done`;}
+$('tracks').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const u=b.dataset.u;done.has(u)?done.delete(u):done.add(u);save();render();});
+$('queue').innerHTML=D.queue.map(q=>`<div class="q"><p class="src">${esc(trackName(q.track))}</p><h3>${esc(q.title)}</h3><p class="why">${esc(q.why)}</p></div>`).join('');
+$('foot').textContent=`Updated ${D.built}. Every link was opened and checked when it was added.`;
+render();
+}
+</script>
+</body>
+</html>

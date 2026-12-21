@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gray code, first principles</title>
+<meta name="claude:search" content="An interactive explainer on projector-camera calibration with Gray-code structured light, built from real captures of a projector on a wall. Readers step through stripe patterns as they decode, compare binary and Gray codes, tilt a virtual projector to see keystone and its correction, and read charts of exposure, accuracy and the research frontier. A white technical page with photographs, plots and diagrams, like a lab notebook or textbook chapter on structured light and homographies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#0e1116,#eef1f4);--mute:light-dark(#5b6470,#9aa3ad);--line:light-dark(#e2e6ea,#262b32);--soft:light-dark(#ecf8fd,#0e2833);--blue:#00b7f0;--bink:light-dark(#0072a3,#5fd3ff);--card:light-dark(#f6f7f8,#15181d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:18ch}
+h2{font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;max-width:26ch}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:19px;color:var(--mute);max-width:60ch}
+.mute{color:var(--mute)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.92em}
+.eq{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:clamp(15px,2vw,19px);background:var(--card);border-radius:10px;padding:14px 16px;margin:6px 0 16px;overflow-x:auto}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;background:var(--card)}
+nav.scroll a:hover{background:var(--soft)}
+figure{margin:18px 0 8px}
+figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
+img{max-width:100%;height:auto;display:block;border-radius:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.lab{font-size:14px;color:var(--mute);margin:6px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.ctrl label{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+input[type=range]{width:min(260px,60vw);accent-color:var(--blue);height:28px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.read{font-size:15.5px;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px;max-width:none}
+.read b{color:var(--bink);font-weight:600}
+svg{display:block;width:100%;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.flip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flip figure{margin:0}
+.steps{display:grid;gap:10px;margin:14px 0}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center}
+.step .t{font-size:15px;line-height:1.3}
+.bar{height:26px;background:var(--card);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:6px}
+.bar span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap}
+.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px}
+.dot{aspect-ratio:1;background:var(--card);border-radius:10px;display:grid;place-items:center;position:relative;padding-bottom:22px}
+.dot i{border-radius:50%;background:var(--blue);opacity:.85}
+.dot span{position:absolute;bottom:6px;font-size:13px;color:var(--mute)}
+.bets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.bet{background:var(--card);border-radius:12px;padding:16px 18px}
+.bet h3{margin:0 0 6px}
+.bet p{font-size:15.5px;margin:0 0 8px}
+.bet .x{font-size:15px;border-top:1px solid var(--line);padding-top:8px;margin:0}
+.bet .x b{color:var(--bink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));row-gap:22px;padding:6px 0 4px;margin-top:12px}
+.tl div{padding:10px 14px 0 0;border-top:2px solid var(--line);position:relative;font-size:14px;line-height:1.35}
+.tl div::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.tl div.now::before{background:var(--blue)}
+.tl b{display:block;font-size:15px}
+.tl a{color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:10px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;overflow-x:auto;margin:8px 0}
+.copy{min-height:36px;font-size:14px;padding:0 14px}
+.kicker{font-size:15px;color:var(--mute);margin:0 0 8px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+canvas{display:block;width:100%;border-radius:10px;background:var(--card)}
+.alt{background:var(--card)}
+.alt .bar,.alt .dot,.alt .bet,.alt .eq,.alt pre{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Teaching a projector where its light lands</h1>
+   <p class="lede">A projector can't see the wall it hits. Gray code lets a camera watch a few dozen stripe patterns and tell it, pixel by pixel, where every pixel landed. Then the picture can be bent so it lands square.</p>
+   <p class="mute" style="font-size:15px">Every photo here is a real capture from the LightCore rig on 20 December 2026: the projector aimed at a wall, a RealSense camera beside it.</p>
+  </div>
+  <div>
+   <div class="flip">
+    <figure><img id="cap" src="img/cap_x5.jpg" alt="Camera capture of one Gray-code stripe pattern on the wall" width="720" height="432"><p class="lab">What the camera sees</p></figure>
+    <figure><img id="dec" src="img/dec_x4.jpg" alt="Decoded projector column for every camera pixel, coloured from left (blue) to right (yellow)" width="720" height="432"><p class="lab">What it knows so far</p></figure>
+   </div>
+   <div class="ctrl">
+    <label for="k">Bit <input id="k" type="range" min="1" max="9" value="4"></label>
+    <button id="play" type="button">Play all nine</button>
+   </div>
+   <p class="read" id="kread"></p>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#maps">Three maps</a><a href="#gray">Why Gray</a><a href="#inverse">The inverse trick</a><a href="#eight">Eight numbers</a><a href="#mm">Millimetres</a><a href="#window">Exposure window</a><a href="#accuracy">Accuracy</a><a href="#frontier">Frontier</a>
+</nav>
+
+<section class="band" id="maps">
+ <div class="wrap grid2">
+  <div>
+   <h2>Everything is three coordinate systems and two maps</h2>
+   <p>Projector pixels, camera pixels and millimetres on the wall. Gray code <b>measures</b> the first map. The depth camera <b>gives</b> the second. You then use them backwards: pick a perfect rectangle in millimetres, push it through both maps in reverse, and you know exactly which projector pixels to light.</p>
+   <p>That reverse step is the whole product. The projector can sit anywhere, tilted and rotated, and the picture still lands square, because the maps absorb where it is.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 560 300" role="img" aria-label="Projector pixels map to camera pixels through a homography measured by Gray code; camera pixels map to millimetres on the wall by intersecting each camera ray with the depth plane; a rectangle chosen in millimetres maps back to projector pixels as the pre-warp.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00b7f0"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="10" y="40" width="140" height="84" rx="8"/><rect x="210" y="40" width="140" height="84" rx="8"/><rect x="410" y="40" width="140" height="84" rx="8"/>
+     <path d="M150 70H206" marker-end="url(#ar)"/><path d="M350 70H406" marker-end="url(#ar)"/>
+     <path d="M480 124V210H80V128" stroke="#00b7f0" stroke-width="2.2" marker-end="url(#arb)"/>
+    </g>
+    <g fill="currentColor" font-size="15" text-anchor="middle" font-family="Hanken Grotesk,sans-serif">
+     <text x="80" y="76" font-weight="600">Projector</text><text x="80" y="98" font-size="13" opacity=".7">pixels (u, v)</text>
+     <text x="280" y="76" font-weight="600">Camera</text><text x="280" y="98" font-size="13" opacity=".7">pixels (x, y)</text>
+     <text x="480" y="76" font-weight="600">Wall</text><text x="480" y="98" font-size="13" opacity=".7">millimetres (X, Y)</text>
+     <text x="180" y="30" font-size="13">H, measured</text><text x="180" y="150" font-size="12" opacity=".7">by Gray code</text>
+     <text x="380" y="30" font-size="13">ray ∩ plane</text><text x="380" y="150" font-size="12" opacity=".7">by the depth camera</text>
+     <text x="280" y="236" font-size="13" fill="#00b7f0" font-weight="600">pre-warp: choose a rectangle in mm, map it back</text>
+     <text x="280" y="258" font-size="12" opacity=".7">the renderer draws every frame into that shape</text>
+    </g>
+   </svg>
+   <figcaption>Two measured maps, one chosen rectangle. The blue path is what runs every frame.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="gray">
+ <div class="wrap">
+  <h2>Why Gray code and not plain binary</h2>
+  <div class="grid2">
+   <div>
+    <p>Name every projector column with a number and show that number as stripes, one pattern per bit. Bit 1 splits the screen into halves, bit 2 into quarters. Nine bits name 512 columns, 4 projector pixels each (2⁹ × 4 = 2048 covers 1920).</p>
+    <p>Plain binary has a trap. At the centre edge, column 15 is <code>01111</code> and column 16 is <code>10000</code>: every bit flips at once. A camera pixel straddling that edge can read any mix and decode to anywhere on the screen. Gray code orders the numbers so neighbours differ in exactly <b>one</b> bit. A misread edge then costs nothing worse than the neighbouring column.</p>
+    <div class="eq">encode: g = b ⊕ (b ≫ 1)<br>decode: b₀ = g₀, then bᵢ = bᵢ₋₁ ⊕ gᵢ</div>
+   </div>
+   <figure>
+    <svg id="codes" viewBox="0 0 640 330" role="img" aria-label="Five-bit binary and Gray code stripe patterns for 32 columns, with the selected edge highlighted, and a bar chart showing that binary can decode far from the true column at an edge while Gray code never does."></svg>
+    <div class="ctrl"><label for="edge">Edge after column <input id="edge" type="range" min="0" max="30" value="15"></label></div>
+    <p class="read" id="eread"></p>
+    <figcaption>Five bits, 32 columns. Bars: how far from the true column a straddling camera pixel can decode, for every edge. Black is binary, blue is Gray.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="inverse">
+ <div class="wrap grid2">
+  <div>
+   <h2>Read each stripe against its own inverse</h2>
+   <p>Every pattern is followed by its negative. The decoder never asks "is this pixel bright?", because that depends on room light and paint. It asks "is it brighter than in the inverse frame?" Room light and wall colour appear in both frames and cancel. The stripe edge is where the two curves cross: that's a property of the projector, not the wall.</p>
+   <p>Count it up: 9 bits × 2 axes × 2 (pattern and inverse) + one black + one white = <b>38 frames</b>, each the median of 3 camera frames. The finest stripe is 8 projector pixels, about 2.3 mm on this wall, or 3 camera pixels. That's why contrast drops on the last bits, and why sub-stripe precision needs a different code (phase shifting).</p>
+  </div>
+  <figure>
+   <svg id="scan" role="img" aria-label="One real camera row across the wall: the brightness of a stripe pattern and of its inverse cross at every stripe edge; shaded spans are where the pattern is brighter, decoded as bit 1." style="aspect-ratio:16/9"></svg>
+   <figcaption>One real camera row (y = 442) across bit 5 at 2 ms. Black line: the pattern. Grey: its inverse. Blue spans decode as 1.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="eight">
+ <div class="wrap">
+  <h2>Eight numbers square any flat surface</h2>
+  <div class="grid2">
+   <div>
+    <p>A pinhole projector hitting a flat surface makes a <b>homography</b>: a 3×3 matrix with 8 free numbers (the 9th is just scale). Those 8 absorb everything a tilted projector does: shift (2), rotation (1), size (1), keystone top-to-bottom and left-to-right (2), aspect and shear (2).</p>
+    <div class="eq">[u′ v′ w]ᵀ = H · [x y 1]ᵀ &nbsp;&nbsp;→&nbsp;&nbsp; (u′/w, v′/w)</div>
+    <p>Four point pairs pin H down exactly. We feed it 16,000 decoded pairs and fit with RANSAC, so a few hundred bad decodes at stripe edges can't pull it. Keep the fit only if 75% agree to within 2 pixels. Ours: <b>93%</b>.</p>
+    <p>Correction costs light. The square picture has to fit <i>inside</i> the trapezoid, so every pixel outside it goes dark. Tilt the projector and watch the price.</p>
+   </div>
+   <figure>
+    <canvas id="ks" width="640" height="420" aria-label="A tilted projector's raw picture on a wall drawn as a trapezoid, with the largest corrected 16:9 rectangle inside it."></canvas>
+    <div class="ctrl">
+     <label for="pitch">Tilt up/down <input id="pitch" type="range" min="-30" max="30" value="14"></label>
+     <label for="yaw">Turn left/right <input id="yaw" type="range" min="-30" max="30" value="6"></label>
+     <label for="roll">Roll <input id="roll" type="range" min="-12" max="12" value="0"></label>
+     <label for="fix"><input id="fix" type="checkbox" checked style="width:20px;height:20px;accent-color:#00b7f0"> Show correction</label>
+    </div>
+    <p class="read" id="kspread"></p>
+   </figure>
+  </div>
+  <h3>On the real wall</h3>
+  <div class="two">
+   <figure><img src="img/raw_raster.jpg" alt="The projector's whole uncorrected picture on the wall, a trapezoid" loading="lazy"><figcaption>Uncorrected: <b>548 mm</b> across the top, <b>470 mm</b> across the bottom, corners from 82° to 97°. (It looks green because of the DLP: see the exposure section.)</figcaption></figure>
+   <figure><img src="img/grid_topdown.jpg" alt="The corrected 50 mm grid, rectified to a top-down view, with square cells" loading="lazy"><figcaption>Corrected, then re-projected top-down from the camera: a <b>450 × 250 mm</b> grid of square 50 mm cells, edges straight to 0.2°.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mm">
+ <div class="wrap grid2">
+  <div>
+   <h2>Pixels become millimetres where a ray meets a plane</h2>
+   <p>A homography only links pixels to pixels. For millimetres you need geometry. Each camera pixel is a ray <i>r</i> out of the lens (from the factory lens model). The depth camera fits the wall as a plane: unit normal <i>n</i> and distance <i>d</i>. The wall point is where they meet:</p>
+   <div class="eq">X = d / (n · r) · r</div>
+   <p>On this wall: d = 414.5 mm, tilted 28° to the camera. That tilt is why a perfect rectangle always looks like a trapezoid in a camera photo, and why you judge squareness in millimetres, never in the photo.</p>
+   <h3>Know what your check checks</h3>
+   <p>After the fit, nine fresh dots are projected and measured in millimetres. Worst error: 0.52 mm. But the target and the measurement both go through the same lens model and plane, so this test proves the projector-camera map and is <b>blind</b> to a wrong millimetre. Only something outside the camera can catch that: a ruler on a 50 mm square, or the robot's gripper touching projected crosses.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 520 380" role="img" aria-label="A camera ray from the lens centre through one pixel meets the wall plane at a point; the plane is described by its normal n and its distance d from the camera.">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <path d="M330 30 L480 80 L480 350 L330 300 Z" fill="#00b7f0" fill-opacity=".10" stroke="currentColor" stroke-width="1.4"/>
+    <g stroke="currentColor" stroke-width="1.5" fill="none">
+     <rect x="38" y="170" width="54" height="40" rx="6"/>
+     <path d="M92 190 L404 150" stroke="#00b7f0" stroke-width="2.4"/>
+     <path d="M92 190 L376 297" stroke-dasharray="5 5" opacity=".65" marker-end="url(#ar2)"/>
+     <path d="M404 150 L446 166" marker-end="url(#ar2)"/>
+     <path d="M118 175 V205" stroke-width="2.2"/>
+    </g>
+    <circle cx="404" cy="150" r="6" fill="#00b7f0"/>
+    <circle cx="118" cy="186.6" r="3.5" fill="currentColor"/>
+    <g fill="currentColor" font-family="Hanken Grotesk,sans-serif" font-size="14">
+     <text x="34" y="234">camera</text>
+     <text x="122" y="168" font-size="13">pixel → ray r</text>
+     <text x="412" y="140" font-weight="600">X</text>
+     <text x="450" y="184" font-size="13">n</text>
+     <text x="120" y="290" font-size="13" opacity=".8">d, along the normal</text>
+     <text x="342" y="64" font-size="13" opacity=".8">wall</text>
+    </g>
+   </svg>
+   <figcaption>One camera pixel, one ray, one plane, one point. The dashed line is the distance d along the normal.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="window">
+ <div class="wrap">
+  <h2>The exposure window: too short breaks the stripes, too long clips the wall</h2>
+  <p>It took four runs on the wall to get a pass. Each failure was the same physics from a different side.</p>
+  <div class="steps" id="runs"></div>
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <h3>Too short: the DLP never shows a grey</h3>
+    <p>A DLP chip has a mirror per pixel that is either on or off. Grey comes from flipping it thousands of times a second; colour comes from red, green and blue flashes in sequence. Your eye averages that. A camera exposing for 0.9 ms catches an arbitrary slice, so the same white stripe reads bright in one place and dim in the next, and its colour shifts. Expose across whole flash cycles (on this projector, 2 ms was the shortest that held), or trigger the camera from the projector so each exposure spans one full pattern slot. A programmable DLP can show a binary pattern in 105 µs that way.</p>
+    <svg viewBox="0 0 560 150" role="img" aria-label="Schematic: one projector frame is built from a sequence of colour fields of fast mirror flashes; a 0.9 ms exposure samples only a slice, a 2 ms or 5 ms exposure averages more of the sequence.">
+     <g id="dlp"></g>
+    </svg>
+    <p class="lab">Schematic of one 16.7 ms frame. Real flash sequences differ by projector and setting.</p>
+   </div>
+   <div>
+    <div class="two">
+     <figure><img src="img/dlp_09ms.jpg" alt="Stripe pattern captured at 0.9 ms exposure, blotchy and uneven" loading="lazy"><figcaption>0.9 ms: the same pattern, blotched.</figcaption></figure>
+     <figure><img src="img/dlp_2ms.jpg" alt="Stripe pattern captured at 2 ms exposure, clean" loading="lazy"><figcaption>2 ms: clean.</figcaption></figure>
+    </div>
+    <svg id="bits" role="img" aria-label="Median brightness difference between each stripe and its inverse, per bit: at 2 ms it is 32 to 103 levels, at 0.9 ms it is erratic, 8 to 51." style="aspect-ratio:16/8;margin-top:10px"></svg>
+    <p class="lab">How strongly each bit separates from its inverse (median, levels of 255). Black: 0.9 ms. Blue: 2 ms. Coarse bits on the left.</p>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <h3>Too long: the hotspot clips</h3>
+    <p>A white wall under an LED strip is 3 to 5 times brighter than the wooden table this rig was tuned on. At 2 ms, 49% of the projected area still hit 250 or more at the projector's bright centre, and the scan threw those pixels out, leaving a hole where the work area should be. A clipped pixel is still brighter than its own inverse, though, so it still reads the right bit. Keeping them was safe, because the nine-dot check decides pass or fail independently.</p>
+    <p class="mute" style="font-size:15px">The rule: set exposure for whole flash cycles first, then control brightness with light, not with time.</p>
+   </div>
+   <div class="two">
+    <figure><img src="img/hotspot.jpg" alt="White frame with clipped pixels marked in blue at the centre" loading="lazy"><figcaption>Clipped pixels, in blue.</figcaption></figure>
+    <figure><img src="img/hole.jpg" alt="The usable-pixel mask with a hole in the centre" loading="lazy"><figcaption>The mask they left: a hole.</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="accuracy">
+ <div class="wrap grid2">
+  <div>
+   <h2>Half a millimetre is about one projector pixel</h2>
+   <p>The independent check: nine dots at 10%, 50% and 90% of the work area, each found by its brightness-weighted centre. Worst <b>0.52 mm</b>, typical <b>0.34 mm</b>. On the wooden table the same rig scored 0.9 to 2.3 mm.</p>
+   <p>Put that against the pixels. One projector pixel here is 0.25 to 0.29 mm wide; one camera pixel covers 0.6 to 0.8 mm. So the system is good to about one projector pixel and half a camera pixel. It beats the camera's pixel size because a centroid averages dozens of pixels.</p>
+   <p>To go further: phase-shifted sine patterns give positions inside a stripe; a lens-distortion model removes the pinhole assumption; more camera pixels per millimetre raise the ceiling. Then the millimetre itself has to be checked from outside, as above.</p>
+  </div>
+  <figure>
+   <div class="dots" id="dots"></div>
+   <figcaption>The nine check dots as they sit on the wall. Circle size is the error; the largest is 0.52 mm.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="frontier">
+ <div class="wrap">
+  <h2>The frontier: one calibration, any surface</h2>
+  <div class="grid2">
+   <div>
+    <p>Today the rig measures one homography for one surface, so every move needs a new 80-second scan. But H isn't arbitrary. For a projector and camera fixed to each other, the homography for <i>any</i> flat surface follows from three things that never change and two that the depth camera reads live:</p>
+    <div class="eq">H(n, d) = Kₚ (R − t nᵀ / d) K꜀⁻¹</div>
+    <p><b>Kₚ, K꜀</b>: the projector's and camera's lenses. <b>R, t</b>: where the projector sits relative to the camera. These are fixed once. <b>n, d</b>: the surface's normal and distance, which the depth camera fits 30 times a second.</p>
+    <p>Solve the fixed part once, from Gray-code scans at two or three angles (treat the projector as an inverse camera). After that, the picture re-squares itself the instant the rig moves, on any flat surface, and Gray code becomes a periodic audit instead of a required step.</p>
+   </div>
+   <div>
+    <h3>Run it on the rig</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><p class="lab" style="margin:0">The command that passed on the wall</p><button class="copy" id="copy" type="button">Copy</button></div>
+<pre id="cmd">cd ~/prism-conference-demo
+python -m prism_demo.graycode --output runtime/graycode-$(date +%Y%m%d-%H%M%S) \
+  --exposure-us 2000 --fit-visible-area --min-height 200 --clip-level 256
+python3 deploy/apply-registration.py runtime/graycode-*/registration.json   # within 15 min</pre>
+    <p class="lab">Branch <code>wall-test</code>. On the table, apply with <code>--rotate-180</code>.</p>
+   </div>
+  </div>
+  <div class="bets" id="bets"></div>
+  <h3 style="margin-top:28px">How we got here</h3>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Captures, numbers and runs: LightCore, 20 December 2026. Branch <code>wall-test</code>; full notes in <code>PolicyR/VAULT/GRAYCODE.md</code>.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=getComputedStyle(document.documentElement);
+const col=()=>{const s=getComputedStyle(document.body);return{ink:s.color,mute:css.getPropertyValue('--mute').trim()||'#5b6470',blue:'#00b7f0',card:css.getPropertyValue('--card').trim()}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- hero flipbook ---------- */
+const K=$('k'),cap=$('cap'),dec=$('dec');
+for(let k=1;k<=9;k++){new Image().src=`img/cap_x${9-k}.jpg`;new Image().src=`img/dec_x${k}.jpg`;}
+function flip(){const k=+K.value;cap.src=`img/cap_x${9-k}.jpg`;dec.src=`img/dec_x${k}.jpg`;
+ const res=2048/2**k;
+ $('kread').innerHTML=`Bit <b>${k}</b> of 9 splits the screen into <b>${2**k}</b> bands. Every camera pixel now knows its projector column to within <b>${res} px</b>`+(k===9?' (one 4-pixel column). The y axis gets the same nine patterns turned 90°.':'.');}
+K.addEventListener('input',flip);flip();
+let timer=null;
+$('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Play all nine';return;}
+ K.value=1;flip();$('play').textContent='Stop';timer=setInterval(()=>{if(+K.value>=9){clearInterval(timer);timer=null;$('play').textContent='Play all nine';return;}K.value=+K.value+1;flip();},reduce?1400:900);});
+
+/* ---------- binary vs Gray ---------- */
+const N=5,C=32,gray=b=>b^(b>>1);
+function worst(e,code){const a=code(e),b=code(e+1),m=a^b;let w=0;
+ for(let s=m;;s=(s-1)&m){const v=(a&~s)|(b&s);let x=0;for(let i=0;i<C;i++)if(code(i)===v){x=i;break;}
+  w=Math.max(w,Math.min(Math.abs(x-e),Math.abs(x-e-1)));if(s===0)break;}return w;}
+const WB=[...Array(C-1)].map((_,e)=>worst(e,b=>b)),WG=[...Array(C-1)].map((_,e)=>worst(e,gray));
+function codes(){const c=col(),e=+$('edge').value,x0=74,cw=(640-x0-6)/C,rh=15;let s='';
+ [['Binary',b=>b,14],['Gray',gray,116]].forEach(([nm,f,y0])=>{
+  s+=`<text x="0" y="${y0+40}" font-size="14" font-weight="600" fill="${c.ink}">${nm}</text>`;
+  for(let bit=0;bit<N;bit++)for(let i=0;i<C;i++){const on=(f(i)>>(N-1-bit))&1;
+   s+=`<rect x="${(x0+i*cw).toFixed(1)}" y="${y0+bit*rh}" width="${(cw+.4).toFixed(1)}" height="${rh-2}" fill="${on?(nm==='Gray'?c.blue:c.ink):'none'}"/>`;}
+  s+=`<rect x="${(x0+e*cw).toFixed(1)}" y="${y0-3}" width="${(2*cw).toFixed(1)}" height="${N*rh+4}" fill="none" stroke="${c.blue}" stroke-width="2.5" rx="2"/>`;});
+ const by=318,bh=88,max=16;s+=`<text x="0" y="${by-bh+12}" font-size="13" fill="${c.mute}">Worst miss</text><text x="0" y="${by-bh+28}" font-size="13" fill="${c.mute}">(columns)</text>`;
+ for(let i=0;i<C-1;i++){const xx=x0+(i+.5)*cw,hb=WB[i]/max*bh,hg=Math.max(WG[i]/max*bh,0);
+  s+=`<rect x="${(xx-cw*.38).toFixed(1)}" y="${(by-hb).toFixed(1)}" width="${(cw*.36).toFixed(1)}" height="${hb.toFixed(1)}" fill="${c.ink}" opacity="${i===e?1:.55}"/>`;
+  s+=`<rect x="${(xx+cw*.02).toFixed(1)}" y="${(by-hg-1.5).toFixed(1)}" width="${(cw*.36).toFixed(1)}" height="${(hg+1.5).toFixed(1)}" fill="${c.blue}"/>`;}
+ s+=`<line x1="${x0}" x2="634" y1="${by}" y2="${by}" stroke="${c.mute}"/>`;
+ $('codes').innerHTML=s;
+ const bin=v=>v.toString(2).padStart(N,'0'),fb=bin(e)!==bin(e+1)?[...bin(e)].filter((ch,i)=>ch!==bin(e+1)[i]).length:0;
+ $('eread').innerHTML=`Columns ${e} | ${e+1}: binary <code>${bin(e)}</code> → <code>${bin(e+1)}</code> flips <b>${fb}</b> bit${fb>1?'s':''}, so a straddling pixel can miss by up to <b>${WB[e]}</b> column${WB[e]===1?'':'s'}. Gray <code>${bin(gray(e))}</code> → <code>${bin(gray(e+1))}</code> flips <b>1</b>: it reads ${e} or ${e+1}, never anything else.`;}
+$('edge').addEventListener('input',codes);
+
+/* ---------- scanline (real data) ---------- */
+const SCAN={"p":[124,122,123,122,122,123,123,124,123,123,123,123,123,124,124,123,124,125,125,125,125,126,125,125,126,126,126,126,125,126,126,127,127,127,128,130,127,132,196,189,188,183,195,193,193,194,194,194,195,194,194,194,195,195,195,196,194,193,194,195,190,199,147,131,133,131,129,130,129,130,131,130,130,128,130,128,128,130,129,129,129,129,128,132,133,135,131,204,198,199,198,198,199,201,200,203,192,199,202,199,202,202,203,202,200,200,202,201,198,197,204,162,133,134,133,132,133,132,133,132,132,133,132,132,132,132,132,133,133,133,133,134,135,138,139,134,200,201,202,203,201,204,201,204,204,204,205,202,206,205,205,205,203,203,204,203,203,202,201,201,204,138,139,138,143,136,136,136,136,136,133,135,135,135,135,136,135,136,136,135,135,136,136,139,140,135,204,199,201,203,202,201,201,202,203,205,204,203,203,201,202,201,200,199,199,200,200,201,200,200,205,136,138,138,137,136,135,137,135,136,135,133,135,135,135,136,134,134,134,134,135,136,138,138,139,135,197,197,198,202,200,200,202,203,206,206,203,202,203,202,202,201,200,205,201,201,199,196,201,197,203,148,135,139,135,135,134,133,133,132,133,132,132,133,132,132,133,132,131,132,133,134,135,133,135,133,173,202,195,197,197,198,198,197,198,197,199,200,200,196,202,203,197,197,196,195,195,196,195,194,198,160,130,133,131,131,131,130,130,129,129,129,129,130,130,129,127,129,127,129,128,129,129,130,131,127,183,193,193,188,191,195,195,190,192,192,192,194,192,192,191,192,190,192,191,191,189,188,189,188,194,132,128,127,127,125,124,124,123,123,125,125,123,123,123,123,122,123,123,123,122,120,123,124,122,123,182,181,182,183,182,184,181,183,179,181,179,186,161,118,124,122,121,121,121,119,121,121,115,117,117,118,117,117,117,117,119,117],"q":[126,126,126,125,127,125,125,127,126,126,126,126,127,127,125,129,129,129,130,130,131,131,134,136,132,192,227,225,228,230,229,231,228,231,227,227,224,220,141,134,135,133,133,132,132,132,132,131,131,132,132,133,132,133,133,133,134,135,135,138,142,137,218,233,230,233,234,236,237,234,241,235,241,235,237,236,236,238,237,238,236,240,236,236,234,233,232,148,142,141,137,137,135,136,136,135,135,136,136,136,136,138,138,138,139,140,140,141,146,147,141,206,238,230,235,237,237,238,239,240,233,238,241,241,238,244,238,239,241,240,241,239,239,233,236,236,168,149,147,146,143,142,142,141,140,140,140,139,139,141,142,138,142,142,144,143,144,146,149,151,152,235,232,236,243,234,238,240,239,238,238,244,242,241,241,240,239,238,240,234,238,234,236,235,231,232,159,155,149,148,145,144,144,143,144,144,144,140,143,142,143,143,143,144,144,145,148,149,150,146,152,233,235,234,235,235,237,238,237,238,236,231,236,235,237,233,239,238,230,237,235,234,235,232,233,232,171,151,151,148,144,143,144,143,145,145,143,142,143,142,142,143,142,144,144,145,145,145,148,153,148,220,228,232,232,233,234,234,236,233,237,236,232,241,235,236,235,235,235,234,238,232,231,231,231,231,191,147,148,147,141,142,141,140,140,140,139,139,139,138,138,138,139,139,140,140,141,143,145,146,145,198,232,224,234,231,231,230,231,230,230,231,231,232,232,232,231,230,231,233,224,231,223,227,227,225,184,141,139,136,136,135,134,133,132,133,133,133,134,133,132,132,131,132,132,133,135,139,139,139,139,215,226,224,224,227,223,226,225,227,220,225,226,225,226,223,225,225,223,223,224,223,223,222,219,216,153,130,134,128,129,128,126,128,125,127,126,124,127,126,124,123,124,121,123,123,123,123,122,121,123,122,122,121,120,122,122,119]};
+function scan(){const sv=$('scan'),W=sv.clientWidth||600,H=Math.round(W*9/16),c=col(),pl=40,pr=8,pt=10,pb=30;
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);const n=SCAN.p.length,X=i=>pl+i/(n-1)*(W-pl-pr),Y=v=>pt+(1-(v-100)/140)*(H-pt-pb);
+ let s='',run=-1;for(let i=0;i<=n;i++){const on=i<n&&SCAN.p[i]>SCAN.q[i];if(on&&run<0)run=i;if(!on&&run>=0){s+=`<rect x="${X(run).toFixed(1)}" y="${pt}" width="${(X(i-1)-X(run)).toFixed(1)}" height="${H-pt-pb}" fill="${c.blue}" opacity=".16"/>`;run=-1;}}
+ [120,160,200,240].forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c.mute}" opacity=".25"/><text x="${pl-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="${c.mute}">${v}</text>`;});
+ const line=(a,st,w,da)=>`<polyline fill="none" stroke="${st}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''} points="${a.map((v,i)=>X(i).toFixed(1)+','+Y(Math.max(100,Math.min(240,v))).toFixed(1)).join(' ')}"/>`;
+ s+=line(SCAN.q,c.mute,1.6,'')+line(SCAN.p,c.ink,1.8,'');
+ s+=`<text x="${pl}" y="${H-8}" font-size="12" fill="${c.mute}">camera x →</text><text x="${W-pr}" y="${H-8}" font-size="12" fill="${c.mute}" text-anchor="end">brightness (0–255)</text>`;
+ sv.innerHTML=s;}
+
+/* ---------- keystone ---------- */
+const ks=$('ks');
+function proj(p,y,r){const a=p*Math.PI/180,b=y*Math.PI/180,g=r*Math.PI/180,T=.62,hx=.5/T,hy=hx*9/16,yc=-hy*.55,D=1000;
+ const rot=v=>{let [x,yy,z]=v;let y1=yy*Math.cos(a)-z*Math.sin(a),z1=yy*Math.sin(a)+z*Math.cos(a);yy=y1;z=z1;
+  let x2=x*Math.cos(b)+z*Math.sin(b),z2=-x*Math.sin(b)+z*Math.cos(b);x=x2;z=z2;
+  return[x*Math.cos(g)-yy*Math.sin(g),x*Math.sin(g)+yy*Math.cos(g),z];};
+ return[[-hx,yc-hy],[hx,yc-hy],[hx,yc+hy],[-hx,yc+hy]].map(([x,yy])=>{const d=rot([x,yy,1]);const t=D/d[2];return[t*d[0],t*d[1]];});}
+const inside=(q,pt)=>{let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],cr=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]);if(s===0)s=Math.sign(cr);else if(Math.sign(cr)!==s&&cr!==0)return false;}return true;};
+function area(q){let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];s+=a[0]*b[1]-b[0]*a[1];}return Math.abs(s)/2;}
+function bestRect(q){const cx=q.reduce((s,p)=>s+p[0],0)/4,cy=q.reduce((s,p)=>s+p[1],0)/4,span=Math.max(...q.map(p=>p[0]))-Math.min(...q.map(p=>p[0]));let best=null;
+ for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){const ox=cx+dx*span*.03,oy=cy+dy*span*.02;let lo=0,hi=span;
+  for(let it=0;it<26;it++){const w=(lo+hi)/2,h=w*9/16,cs=[[ox-w/2,oy-h/2],[ox+w/2,oy-h/2],[ox+w/2,oy+h/2],[ox-w/2,oy+h/2]];if(cs.every(p=>inside(q,p)))lo=w;else hi=w;}
+  if(!best||lo>best.w)best={x:ox,y:oy,w:lo,h:lo*9/16};}return best;}
+const ang=(q,i)=>{const p=q[i],a=q[(i+3)%4],b=q[(i+1)%4],v1=[a[0]-p[0],a[1]-p[1]],v2=[b[0]-p[0],b[1]-p[1]];return Math.acos((v1[0]*v2[0]+v1[1]*v2[1])/Math.hypot(...v1)/Math.hypot(...v2))*180/Math.PI;};
+function keystone(){const c=col(),dpr=Math.max(1,devicePixelRatio||1),W=ks.clientWidth||600,H=Math.round(W*.62);ks.width=W*dpr;ks.height=H*dpr;ks.style.height=H+'px';
+ const g=ks.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const q=proj(+$('pitch').value,+$('yaw').value,+$('roll').value);
+ const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+ const sc=Math.min((W-70)/(mxx-mnx),(H-70)/(mxy-mny)),ox=W/2-(mnx+mxx)/2*sc,oy=H/2-(mny+mxy)/2*sc,P=p=>[ox+p[0]*sc,oy+p[1]*sc];
+ g.beginPath();q.forEach((p,i)=>{const [x,y]=P(p);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();g.fillStyle='rgba(0,183,240,.10)';g.fill();g.strokeStyle=c.blue;g.lineWidth=2.5;g.stroke();
+ const r=bestRect(q);
+ if($('fix').checked&&r){const [x,y]=P([r.x-r.w/2,r.y-r.h/2]),w=r.w*sc,h=r.h*sc;g.fillStyle='rgba(0,183,240,.28)';g.fillRect(x,y,w,h);g.strokeStyle=c.ink;g.lineWidth=1.5;g.strokeRect(x,y,w,h);
+  g.globalAlpha=.35;g.lineWidth=1;for(let i=1;i<16;i++){g.beginPath();g.moveTo(x+w*i/16,y);g.lineTo(x+w*i/16,y+h);g.stroke();}for(let j=1;j<9;j++){g.beginPath();g.moveTo(x,y+h*j/9);g.lineTo(x+w,y+h*j/9);g.stroke();}g.globalAlpha=1;}
+ g.fillStyle=c.ink;g.font="13px 'Hanken Grotesk', system-ui, sans-serif";
+ q.forEach((p,i)=>{const [x,y]=P(p),dx=i===0||i===3?-8:8,dy=i<2?-8:18;g.textAlign=i===0||i===3?'right':'left';g.fillText(ang(q,i).toFixed(0)+'°',x+dx,y+dy);});
+ const top=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]),bot=Math.hypot(q[2][0]-q[3][0],q[2][1]-q[3][1]);
+ const kept=r?Math.round(100*r.w*r.h/area(q)):0;
+ $('kspread').innerHTML=`Raw picture: top edge <b>${(top/bot*100).toFixed(0)}%</b> of the bottom edge. Corrected rectangle uses <b>${kept}%</b> of the lit area; the rest goes dark.`;}
+['pitch','yaw','roll','fix'].forEach(id=>$(id).addEventListener('input',keystone));
+
+/* ---------- runs ---------- */
+const RUNS=[['Run 1 · 5 ms',0,'Clipped: 60% of pixels saturated, black already 211 of 255. Only 354 usable pixels; 1,500 needed.'],
+ ['Run 2 · 2 ms',87,'87% of points agree, but the clipped hotspot left a hole and no work area fit.'],
+ ['Run 3 · 0.9 ms',1,'1% agree. The exposure sliced the DLP flashes; stripes became noise.'],
+ ['Run 4 · 2 ms, keep clipped',93,'93% agree. Worst dot 0.52 mm. Applied.']];
+$('runs').innerHTML=RUNS.map(([t,v,n])=>`<div class="step"><div class="t">${t}</div><div><div class="bar"><i style="width:${v}%"></i><span>${n}</span></div></div></div>`).join('');
+
+/* ---------- DLP schematic + per-bit chart ---------- */
+function dlp(){const c=col(),x0=20,W=520;let s='';const fields=['R','G','B','R','G','B'],fw=W/fields.length;
+ fields.forEach((f,i)=>{const x=x0+i*fw;s+=`<text x="${x+fw/2}" y="20" font-size="12" text-anchor="middle" fill="${c.mute}">${f}</text>`;
+  for(let k=0;k<14;k++){const on=((i*7+k*3)%5)>1;if(on)s+=`<rect x="${(x+2+k*(fw-4)/14).toFixed(1)}" y="28" width="${((fw-4)/14-1.6).toFixed(1)}" height="34" fill="${f==='R'?'#e8452c':f==='G'?'#2fbf71':'#3b6cf0'}" opacity=".8"/>`;}});
+ [[0.9,'0.9 ms'],[2,'2 ms'],[5,'5 ms']].forEach(([ms,l],i)=>{const w=ms/16.7*W,y=84+i*20;s+=`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="12" fill="${i===0?c.ink:c.blue}" opacity="${i===0?.85:.7}" rx="2"/><text x="${x0+w+8}" y="${y+11}" font-size="12" fill="${c.ink}">${l}</text>`;});
+ s+=`<line x1="${x0}" x2="${x0+W}" y1="70" y2="70" stroke="${c.mute}" opacity=".5"/><text x="${x0+W}" y="148" font-size="12" text-anchor="end" fill="${c.mute}">one frame, 16.7 ms</text>`;
+ $('dlp').innerHTML=s;}
+const B3=[8,48,24,12,14,10,42,51,15],B4=[103,91,92,86,69,68,32,34,44];
+function bits(){const sv=$('bits'),W=sv.clientWidth||500,H=Math.round(W/2),c=col(),pl=34,pb=26,pt=8,bw=(W-pl-6)/9;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const Y=v=>pt+(1-v/110)*(H-pt-pb);let s='';[0,50,100].forEach(v=>s+=`<line x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c.mute}" opacity=".25"/><text x="${pl-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="${c.mute}">${v}</text>`);
+ for(let i=0;i<9;i++){const x=pl+i*bw;s+=`<rect x="${(x+bw*.12).toFixed(1)}" y="${Y(B3[i]).toFixed(1)}" width="${(bw*.36).toFixed(1)}" height="${(Y(0)-Y(B3[i])).toFixed(1)}" fill="${c.ink}" opacity=".8"/><rect x="${(x+bw*.5).toFixed(1)}" y="${Y(B4[i]).toFixed(1)}" width="${(bw*.36).toFixed(1)}" height="${(Y(0)-Y(B4[i])).toFixed(1)}" fill="${c.blue}"/><text x="${(x+bw/2).toFixed(1)}" y="${H-8}" font-size="12" text-anchor="middle" fill="${c.mute}">${i+1}</text>`;}
+ sv.innerHTML=s;}
+
+/* ---------- accuracy dots (3x3, as on the wall) ---------- */
+const DOTS=[[.43,.22,.45],[.12,.08,.09],[.28,.52,.50]];
+$('dots').innerHTML=DOTS.flat().map(v=>`<div class="dot"><i style="width:${Math.round(10+v/.52*44)}%;aspect-ratio:1"></i><span>${v.toFixed(2)} mm</span></div>`).join('');
+
+/* ---------- frontier ---------- */
+const BETS=[{"t": "Calibrate once, re-aim forever", "w": "Solve Kₚ, R and t once, treating the projector as an inverse camera; from then on H comes straight from the live depth plane. Closest today: a projector and an RGB-D camera self-calibrate in minutes, using visible markers (Ibrahim et al., ISMAR 2023). Still open: instant and invisible after a bump.", "x": "Scan the wall at three angles, solve Kₚ, R, t, then predict H at a fourth angle from depth alone and score it with the nine-dot check."}, {"t": "Exposure inside the loop", "w": "Choose exposure from the black and white frames on every scan: never shorter than a full flash cycle, white near 200 of 255, two exposures merged when the room is too bright. Better still, trigger the camera from the projector so each exposure spans exactly one pattern slot (TI note DLPA036).", "x": "Sweep 1 to 6 ms in 0.5 ms steps on the wall. Plot stripe contrast and agreeing points, and find the knee."}, {"t": "Registration that never stops", "w": "Hide the codes inside the live picture. Cole et al. (VISAPP 2020) slipped 105 µs Gray-code frames into 5 ms content frames, read by a hardware-triggered camera: 22 depth maps a second. Still open: it needs a programmable development-kit DLP, and nobody measured whether people can see it.", "x": "Flash one bit and its inverse for two frames every 10 s during the plan view. Can the camera decode it, and does anyone notice?"}, {"t": "Flatten the light", "w": "Measure each pixel's brightness and divide it out in the renderer, so a glossy wall's hotspot disappears and detection under our own light steadies. ViComp (TVCG 2024) learns this from the video being shown, with no test patterns. Still open: it only learns what the content happens to show.", "x": "Divide the plan view by the white frame's hotspot map. Measure flatness on the wall before and after."}, {"t": "The robot is the ruler", "w": "The gripper touches projected crosses: absolute millimetres from outside the camera, and the arm-to-table transform in the same routine.", "x": "Five crosses, touch each one, solve the rigid transform. Compare the scale with a ruler on a 50 mm square."}, {"t": "Calibration error in every result", "w": "Every test case carries its calibration id and worst-dot error, so placement accuracy is a number in the result, not an assumption.", "x": "Write the calibration id and worst mm into each run in recordings/test-cases.json."}];
+$('bets').innerHTML=BETS.map(b=>`<div class="bet"><h3>${b.t}</h3><p>${b.w}</p><p class="x"><b>First experiment:</b> ${b.x}</p></div>`).join('');
+const TL=[{"y": "1982", "n": "Binary codes in projected light", "u": "https://doi.org/10.1016/0146-664X(82)90096-X"}, {"y": "1984", "n": "Gray-code range imaging", "u": "https://link.springer.com/article/10.1007/BF01212311"}, {"y": "1998", "n": "The Office of the Future", "u": "https://doi.org/10.1145/280814.280861"}, {"y": "2001", "n": "A self-correcting projector", "u": "https://doi.org/10.1109/CVPR.2001.991004"}, {"y": "2001", "n": "Keystone by homography (Smarter Presentations)", "u": "https://doi.org/10.1109/ICCV.2001.937525"}, {"y": "2003", "n": "Radiometric compensation", "u": "https://thoth.inrialpes.fr/people/triggs/events/iccv03/cdrom/procams03/index.html"}, {"y": "2004", "n": "Imperceptible embedded patterns", "u": "https://doi.org/10.1109/ISMAR.2004.30"}, {"y": "2011", "n": "Codes that survive bounced light", "u": "https://doi.org/10.1109/CVPR.2011.5995321"}, {"y": "2012", "n": "Micro phase shifting", "u": "https://doi.org/10.1109/CVPR.2012.6247753"}, {"y": "2012", "n": "Projector-camera calibration (Moreno, Taubin)", "u": "https://doi.org/10.1109/3DIMPVT.2012.77"}, {"y": "2019", "n": "End-to-end learned compensation", "u": "https://doi.org/10.1109/CVPR.2019.00697"}, {"y": "2020", "n": "Codes tuned on the real hardware", "u": "https://doi.org/10.1109/CVPR42600.2020.00601"}, {"y": "2020", "n": "Gray code hidden in live video, 105 µs", "u": "https://doi.org/10.5220/0008955906760684"}, {"y": "2021", "n": "Event-camera structured light", "u": "https://doi.org/10.1109/3DV53792.2021.00124"}, {"y": "2023", "n": "Self-calibrating with an RGB-D camera", "u": "https://doi.org/10.1109/ISMAR59233.2023.00044"}, {"y": "2024", "n": "Compensation learned from the video", "u": "https://doi.org/10.1109/TVCG.2024.3372079"}, {"y": "2025", "n": "Gaussian-splat projector-camera model", "u": "https://doi.org/10.1109/TVCG.2025.3616841"}, {"y": "2026", "n": "LightCore on a wall: 0.52 mm", "u": "#accuracy", "now": true}];
+$('tl').innerHTML=TL.map(t=>`<div class="${t.now?'now':''}"><b>${t.y}</b><a href="${t.u}">${t.n}</a></div>`).join('');
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied';}catch(e){$('copy').textContent='Select and copy';}setTimeout(()=>$('copy').textContent='Copy',1600);});
+
+function all(){codes();scan();keystone();dlp();bits();}
+all();
+const ro=new ResizeObserver(()=>{scan();keystone();bits();});[$('scan'),ks,$('bits')].forEach(e=>ro.observe(e));
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+}
+</script>
+</body>
+</html>

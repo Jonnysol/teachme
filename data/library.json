@@ -1,0 +1,25 @@
+{
+ "title": "Encyclopedia",
+ "lede": "Lessons from the bench, taught from first principles to the frontier, and a short shelf of the best work by others on each topic.",
+ "lessons": [
+  {
+   "slug": "graycode",
+   "title": "Gray code, first principles",
+   "line": "How a camera tells a projector where every pixel landed, and how to make the picture land square on any wall.",
+   "minutes": 15,
+   "date": "2026-12-20",
+   "thumb": "img/cap_x5.jpg",
+   "shelf": "graycode",
+   "tracks": ["vision"]
+  }
+ ],
+ "tracks": ["vision", "arms", "control", "motors", "making"],
+ "queue": [
+  {"title": "One calibration, any surface", "why": "Solve the projector's lens and pose once, then get a new homography from the depth plane every frame. The first bet from the Gray code frontier.", "track": "vision"},
+  {"title": "Camera lenses and distortion", "why": "Why the wall check stops at one projector pixel, and what a proper lens model buys below that.", "track": "vision"},
+  {"title": "PID and feedforward on one joint", "why": "What FRC teams tune every season, done on a quasi-direct-drive arm joint with real step responses.", "track": "control"},
+  {"title": "Field-oriented control", "why": "How a brushless motor is actually driven: current loops, the d and q axes, and why torque is proportional to current.", "track": "motors"},
+  {"title": "Inverse kinematics for a 6-axis arm", "why": "From a target pose on the table to six joint angles, and where it breaks.", "track": "arms"},
+  {"title": "Input shaping and pressure advance", "why": "The two settings that separate a tuned printer from a stock one, measured with an accelerometer.", "track": "making"}
+ ]
+}
