@@ -1,0 +1,79 @@
+{
+  "id": "graycode",
+  "name": "Gray code: go deeper",
+  "why": "Your rig already calibrates itself with Gray codes, and these explain why that works, where it breaks on a real table, and how to get past one-pixel accuracy.",
+  "items": [
+    {
+      "title": "Structured Light Range Finding (First Principles of Computer Vision)",
+      "url": "https://www.youtube.com/watch?v=3S3xLUXAgHw",
+      "kind": "video",
+      "source": "Shree Nayar, Columbia University",
+      "year": 2021,
+      "length": "24 min",
+      "level": "core",
+      "why": "Builds the method in order, from one laser dot to a light stripe to binary and Gray codes, so you see what each step buys and what it costs.",
+      "start": "Watch it whole, then the next video in the same playlist, Phase Shifting Method (12 min).",
+      "verified": "firecrawl 2026-12-20: title and channel matched, length 1463 s (24:23), published 2021-04-11"
+    },
+    {
+      "title": "Build Your Own 3D Scanner: 3D Photography for Beginners (SIGGRAPH 2009 course notes, slides and code)",
+      "url": "http://mesh.brown.edu/byo3d/",
+      "kind": "course",
+      "source": "Douglas Lanman and Gabriel Taubin, Brown University",
+      "year": 2009,
+      "length": "94 pages + slides + source code",
+      "level": "core",
+      "why": "The one text that takes a projector and a camera from the pinhole math through calibration to a working Gray-code scanner, with source code to check your own against.",
+      "start": "Course Notes PDF: chapter 5 (Structured Lighting), then section 3.2 (Projector Calibration).",
+      "verified": "firecrawl 2026-12-20: site title and authors matched; notes PDF opened, 94 pages"
+    },
+    {
+      "title": "Simple, Accurate, and Robust Projector-Camera Calibration (paper, slides and software)",
+      "url": "http://mesh.brown.edu/calibration/",
+      "kind": "paper",
+      "source": "Daniel Moreno and Gabriel Taubin, Brown University (3DIMPVT 2012)",
+      "year": 2012,
+      "length": "8 pages + calibration software",
+      "level": "deep",
+      "why": "Shows how to calibrate the projector as a full camera with lens distortion, by turning Gray-code correspondences into sub-pixel projector coordinates with a local homography around each checkerboard corner.",
+      "start": "Section II (Method), parts D and E: projector calibration and stereo system calibration.",
+      "verified": "firecrawl 2026-12-20: title and authors matched; paper PDF opened, 8 pages"
+    },
+    {
+      "title": "Structured-light 3D surface imaging: a tutorial",
+      "url": "https://opg.optica.org/aop/fulltext.cfm?uri=aop-3-2-128",
+      "kind": "paper",
+      "source": "Jason Geng, Advances in Optics and Photonics",
+      "year": 2011,
+      "length": "33 pages",
+      "level": "core",
+      "why": "A map of every pattern family that sits next to Gray code (phase shift, Gray plus phase hybrids, single-shot color and De Bruijn stripes), so you know what you gave up by choosing binary patterns.",
+      "start": "Sections 2.1 to 2.4 (binary and Gray coding, phase shift, the hybrid), then section 7 (camera and projector calibration).",
+      "verified": "firecrawl 2026-12-20: title and author matched; full text opens free on the publisher site"
+    },
+    {
+      "title": "Structured Light 3D Scanning in the Presence of Global Illumination",
+      "url": "https://www.merl.com/publications/TR2011-036",
+      "kind": "paper",
+      "source": "Mohit Gupta, Amit Agrawal, Ashok Veeraraghavan, Srinivasa Narasimhan (CVPR 2011)",
+      "year": 2011,
+      "length": "10 pages",
+      "level": "deep",
+      "why": "Explains why plain Gray codes decode wrong when light bounces between surfaces or scatters inside them, and gives replacement patterns built with simple XOR logic that need no new hardware.",
+      "start": "Section 3 (errors due to global illumination), then section 4 (patterns for error prevention).",
+      "verified": "firecrawl 2026-12-20: title and authors matched; free PDF on the same page opened, 10 pages"
+    },
+    {
+      "title": "TurboSL: Dense, Accurate and Fast 3D by Neural Inverse Structured Light",
+      "url": "https://www.dgp.toronto.edu/turbosl/",
+      "kind": "paper",
+      "source": "Parsa Mirdehghan, Maxx Wu, Wenzheng Chen, David Lindell, Kiriakos Kutulakos, University of Toronto (CVPR 2024)",
+      "year": 2024,
+      "length": "10 pages + video + code",
+      "level": "frontier",
+      "why": "Shows where decoding is going: three or four patterns and a neural inverse renderer return sub-pixel depth, normals and a per-pixel error estimate, where Gray codes need dozens of frames.",
+      "start": "The video on the project page, then the paper.",
+      "verified": "firecrawl 2026-12-20: title and authors matched; paper PDF opened, 10 pages"
+    }
+  ]
+}

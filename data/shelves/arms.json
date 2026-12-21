@@ -1,0 +1,79 @@
+{
+  "id": "arms",
+  "name": "Robot arms & manipulation",
+  "why": "Your arms are 6-DOF with quasi-direct-drive motors, and this track covers the math that moves them, the actuator design they come from, and the learning methods now driving arms like them.",
+  "items": [
+    {
+      "title": "Modern Robotics: Mechanics, Planning, and Control (book and video lectures)",
+      "url": "https://modernrobotics.northwestern.edu/",
+      "kind": "book",
+      "source": "Kevin Lynch and Frank Park, Northwestern University",
+      "year": 2017,
+      "length": "book (642 pages in the free preprint) + 96 short videos",
+      "level": "core",
+      "why": "Teaches kinematics, dynamics and control in one compact screw-theory notation that carries from a single joint to a full 6-DOF arm, with a short video for most sections.",
+      "start": "Chapter 3 videos (rigid-body motions), then chapters 4 to 6 (kinematics), 8 (dynamics, including 8.9 on actuation, gearing and friction) and 11 (control). The free preprint PDF is behind the site's Book, Software, etc. link (modernrobotics.org).",
+      "verified": "firecrawl 2026-12-20: site title and authors matched, 96 video pages; the book host behind modernrobotics.org was down that day, so the preprint PDF was checked from the 2026-11-11 Wayback copy, 642 pages"
+    },
+    {
+      "title": "A Low Cost Modular Actuator for Dynamic Robots",
+      "url": "https://dspace.mit.edu/handle/1721.1/118671",
+      "kind": "paper",
+      "source": "Benjamin Katz, MIT (S.M. thesis, advisor Sangbae Kim)",
+      "year": 2018,
+      "length": "104 pages",
+      "level": "deep",
+      "why": "Takes one low-cost quasi-direct-drive actuator, the one in MIT's Mini Cheetah, from requirements through mechanical design, motor drive, control and bench testing, written by the person who built it.",
+      "start": "Chapter 2 (Modular Actuator), especially 2.4 Control and 2.5 Actuator Testing and Characterization.",
+      "verified": "firecrawl 2026-12-20: title and author matched, open access; PDF opened, 104 pages"
+    },
+    {
+      "title": "Robotic Manipulation: Perception, Planning, and Control (MIT 6.4210 course notes)",
+      "url": "https://manipulation.mit.edu/",
+      "kind": "book",
+      "source": "Russ Tedrake, MIT",
+      "year": 2026,
+      "length": "online book, 12 chapters + 23 recorded lectures (Fall 2023, about 30 h)",
+      "level": "deep",
+      "why": "Goes past textbook kinematics to what a working manipulation stack needs (differential IK with constraints, pose estimation from depth, grasp selection, force control), each with runnable notebooks.",
+      "start": "Chapter 2 (Let's get you a robot: position-controlled versus torque-controlled arms), then chapter 3 (Basic Pick and Place) and chapter 8 (Manipulator Control). Lecture videos: https://www.youtube.com/playlist?list=PLkx8KyIQkMfWr191lqbN8WfV08j-ui8WX",
+      "verified": "firecrawl 2026-12-20: title matched, notes updated for the Fall 2026 course; lecture playlist listed with yt-dlp, 23 videos, 29.6 h"
+    },
+    {
+      "title": "Robot Learning: A Tutorial",
+      "url": "https://arxiv.org/abs/2510.12403",
+      "kind": "paper",
+      "source": "Francesco Capuano, Caroline Pascal, Adil Zouitine, Thomas Wolf, Michel Aractingi (Hugging Face LeRobot)",
+      "year": 2025,
+      "length": "76 pages",
+      "level": "core",
+      "why": "One document that walks from classical robotics to reinforcement learning, ACT, Diffusion Policy and VLAs, with working LeRobot code examples at each step.",
+      "start": "Section 2 (Classical Robotics) as the bridge from Modern Robotics, then section 4 (imitation learning: ACT and Diffusion Policy). Library docs: https://huggingface.co/docs/lerobot",
+      "verified": "firecrawl 2026-12-20: arXiv record title and authors matched; PDF opened, 76 pages"
+    },
+    {
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ALOHA and ACT)",
+      "url": "https://tonyzhaozh.github.io/aloha/",
+      "kind": "paper",
+      "source": "Tony Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn (RSS 2023)",
+      "year": 2023,
+      "length": "18 pages + videos + hardware tutorial",
+      "level": "deep",
+      "why": "The paper that showed cheap, imprecise arms can do fine tasks from about 10 minutes of demonstrations, by predicting chunks of actions instead of one step at a time.",
+      "start": "The videos on the project page, then the paper's parts on the teleoperation system and on action chunking.",
+      "verified": "firecrawl 2026-12-20: title and authors matched; arXiv PDF opened, 18 pages"
+    },
+    {
+      "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+      "url": "https://arxiv.org/abs/2604.15483",
+      "kind": "paper",
+      "source": "Physical Intelligence",
+      "year": 2026,
+      "length": "25 pages",
+      "level": "frontier",
+      "why": "The current edge of generalist arm policies: one model, steered by prompts that carry language, subgoal images and task metadata, that handles new tasks and new robots out of the box.",
+      "start": "The project page first (https://www.pi.website/blog/pi07), then sections V and VI of the paper (Diversifying the Prompt; The π0.7 Model and Training Recipe).",
+      "verified": "firecrawl 2026-12-20: arXiv record title and authors matched; PDF opened, 25 pages"
+    }
+  ]
+}

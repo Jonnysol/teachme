@@ -1,0 +1,79 @@
+{
+  "id": "vision",
+  "name": "Vision & calibration",
+  "why": "Your rig turns pixels into table coordinates through camera models, calibration and depth, and this track is how you learn to check those numbers yourself.",
+  "items": [
+    {
+      "title": "Camera Calibration and Uncalibrated Stereo (First Principles of Computer Vision)",
+      "url": "https://www.youtube.com/playlist?list=PL2zRqk16wsdoCCLpou-dGo7QQNks1Ppzo",
+      "kind": "course",
+      "source": "Shree Nayar, Columbia University",
+      "year": 2021,
+      "length": "12 videos, 1 h 52 min",
+      "level": "core",
+      "why": "Derives the camera matrix, intrinsics and extrinsics, stereo depth and epipolar geometry from first principles in under two hours, with every derivation shown.",
+      "start": "Linear Camera Model (20 min), the second video.",
+      "verified": "firecrawl 2026-12-20: series site (fpcv.cs.columbia.edu) and channel matched; playlist listed with yt-dlp, 12 videos, 6708 s"
+    },
+    {
+      "title": "Computer Vision: Algorithms and Applications, 2nd edition",
+      "url": "https://szeliski.org/Book/",
+      "kind": "book",
+      "source": "Richard Szeliski",
+      "year": 2022,
+      "length": "book",
+      "level": "core",
+      "why": "The reference to keep open: one consistent notation for projection, lens distortion, homographies, pose, bundle adjustment and stereo, from an author who built these systems.",
+      "start": "Free PDF from the author's page (the form asks for a name and email). Chapter 2 (Image formation), then chapter 11 (Structure from motion and SLAM), which holds calibration and pose estimation.",
+      "verified": "firecrawl 2026-12-20: title and author matched; free PDF download page opened"
+    },
+    {
+      "title": "A Flexible New Technique for Camera Calibration",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr98-71.pdf",
+      "kind": "paper",
+      "source": "Zhengyou Zhang, Microsoft Research (IEEE TPAMI 2000)",
+      "year": 2000,
+      "length": "22 pages (free technical report of the 5-page journal paper)",
+      "level": "core",
+      "why": "The method behind every checkerboard calibration you have run: each view of the board gives a homography, each homography gives two constraints on the intrinsics, then a nonlinear refinement adds distortion.",
+      "start": "Sections 2 and 3, then section 4 on degenerate configurations (why parallel board poses add nothing).",
+      "verified": "firecrawl 2026-12-20: Microsoft Research publication page title and author matched; PDF opened, 22 pages"
+    },
+    {
+      "title": "AprilTag: A robust and flexible visual fiducial system",
+      "url": "https://april.eecs.umich.edu/papers/details.php?name=olson2011tags",
+      "kind": "paper",
+      "source": "Edwin Olson, University of Michigan (ICRA 2011)",
+      "year": 2011,
+      "length": "8 pages",
+      "level": "deep",
+      "why": "Documents a whole tag system in the open: how the detector finds the quad, how the code family is built to survive bit errors, and how 6-DOF pose comes out of one image.",
+      "start": "The detector section first, then the coding system.",
+      "verified": "firecrawl 2026-12-20: title and author matched; PDF opened, 8 pages"
+    },
+    {
+      "title": "A tour of mrcal",
+      "url": "https://mrcal.secretsauce.net/tour.html",
+      "kind": "tool",
+      "source": "Dima Kogan (mrcal, first built at NASA/JPL)",
+      "year": 2025,
+      "length": "8 worked pages",
+      "level": "deep",
+      "why": "Treats calibration as a measurement with error bars: you learn to compute projection uncertainty, compare two calibrations and cross-validate, which one reprojection error number cannot tell you.",
+      "start": "Page 1 (initial calibration), then page 3 (uncertainty) and page 4 (cross-validation).",
+      "verified": "firecrawl 2026-12-20: title and author matched; docs for version 2.5, released 2025-12-26"
+    },
+    {
+      "title": "FoundationStereo: Zero-Shot Stereo Matching",
+      "url": "https://nvlabs.github.io/FoundationStereo/",
+      "kind": "paper",
+      "source": "Bowen Wen, Matthew Trepte, Joseph Aribido, Jan Kautz, Orazio Gallo, Stan Birchfield, NVIDIA (CVPR 2025)",
+      "year": 2025,
+      "length": "16 pages + video + code",
+      "level": "frontier",
+      "why": "Where depth cameras are going: a stereo network that works on new scenes without tuning, shown on the page against RealSense D435, Azure Kinect and Zed depth on nuts, bolts and a toolbox.",
+      "start": "The Comparison to RGBD Camera section of the project page, then the paper.",
+      "verified": "firecrawl 2026-12-20: title and authors matched; arXiv PDF opened, 16 pages"
+    }
+  ]
+}
