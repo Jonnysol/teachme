@@ -1,0 +1,79 @@
+{
+  "id": "motors",
+  "name": "Motors & actuators",
+  "why": "Each joint of your arms is a brushless motor behind a low gear ratio, run by field-oriented control and commanded over CAN, and this shelf explains each of those layers so you can read a motor datasheet, tune a drive and debug the bus yourself.",
+  "items": [
+    {
+      "title": "A Low Cost Modular Actuator for Dynamic Robots",
+      "url": "https://dspace.mit.edu/handle/1721.1/118671",
+      "kind": "paper",
+      "source": "Benjamin Katz, MIT (S.M. thesis, advisor Sangbae Kim)",
+      "year": 2018,
+      "length": "104 pages",
+      "level": "core",
+      "why": "The design record of a low-cost quasi-direct-drive actuator like the ones in your arms: how the motor and gear ratio were chosen, how the drive closes the current loop and calibrates the encoder, and how torque accuracy and heating were measured.",
+      "start": "Chapter 2. Read 2.1 and 2.2 for the motor and gearbox choices, 2.4 for current and torque control and position sensor calibration, and 2.5 for the torque and thermal tests. Appendix C covers discrete-time current control.",
+      "verified": "firecrawl 2026-12-20: title and author matched, open access; PDF opened, 104 pages"
+    },
+    {
+      "title": "Field Oriented Control of Permanent Magnet Motors",
+      "url": "https://www.youtube.com/watch?v=cdiZUszYLiA",
+      "kind": "video",
+      "source": "Dave Wilson, Texas Instruments",
+      "year": 2012,
+      "length": "54 min",
+      "level": "core",
+      "why": "Builds field-oriented control one step at a time: how torque depends on the angle between current and the rotor field, how the Clarke and Park transforms turn three AC phase currents into two steady numbers, and where the current loops sit.",
+      "start": "Watch through the FOC Implementation chapter. The last chapters on sensorless control and observers matter less when every joint has an encoder.",
+      "verified": "firecrawl 2026-12-20: title and channel matched, length 53:44, uploaded 2012-08-29; presenter named in Shane Colton's September 2012 blog post, which embeds this video"
+    },
+    {
+      "title": "Controller (ODrive documentation)",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/control.html",
+      "kind": "docs",
+      "source": "ODrive Robotics",
+      "year": 2026,
+      "length": "about 3,800 words",
+      "level": "core",
+      "why": "Shows what a servo drive does with your command: a position loop feeds a velocity loop, which feeds a current loop, with the gains, feedforward terms and limits at each stage named.",
+      "start": "The Structure section and its loop diagram, then Control Modes. Then the tuning guide (https://docs.odriverobotics.com/v/latest/guides/tuning.html).",
+      "verified": "firecrawl 2026-12-20: title matched, docs version 0.6.12, copyright 2026; tuning guide opened"
+    },
+    {
+      "title": "Introduction to the Controller Area Network (CAN)",
+      "url": "https://www.ti.com/lit/an/sloa101b/sloa101b.pdf",
+      "kind": "article",
+      "source": "Steve Corrigan, Texas Instruments (application report SLOA101B)",
+      "year": 2016,
+      "length": "17 pages",
+      "level": "core",
+      "why": "A 17-page primer on the bus your actuators talk on: standard and extended frames, how arbitration decides which node talks, error checking and fault confinement, and the wiring rules, including the 120-ohm resistor at each end.",
+      "start": "Sections 3 and 4 (frames, arbitration, error checking), then section 5 (The CAN Bus) for wiring and termination.",
+      "verified": "firecrawl 2026-12-20: title and author matched; PDF opened, 17 pages, revised May 2016"
+    },
+    {
+      "title": "Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots",
+      "url": "https://dspace.mit.edu/handle/1721.1/119863",
+      "kind": "paper",
+      "source": "Patrick Wensing, Albert Wang, Sangok Seok, David Otten, Jeffrey Lang, Sangbae Kim (IEEE Transactions on Robotics)",
+      "year": 2017,
+      "length": "14 pages",
+      "level": "deep",
+      "why": "Explains why a high-torque motor with a low gear ratio can control contact force at the joint without a force sensor, and gives a number, the impact mitigation factor, for how backdrivable a design is.",
+      "start": "The dimensional analysis of motors and gearing, then the definition of the impact mitigation factor. The PDF on this page is the free author's manuscript.",
+      "verified": "firecrawl 2026-12-20: title and authors matched on MIT DSpace, open access author's manuscript; PDF opened, 15 pages including the cover sheet"
+    },
+    {
+      "title": "Electric motor scaling laws and inertia in robot actuators",
+      "url": "https://robot-daycare.com/posts/actuation_series_1/",
+      "kind": "article",
+      "source": "Ben Katz (Robot Daycare blog)",
+      "year": 2026,
+      "length": "about 1,800 words",
+      "level": "frontier",
+      "why": "New work from the author of the thesis above: one number to compare motors of different sizes (motor constant divided by radius and the square root of mass), and an argument that for a fixed output torque, reflected inertia depends on the heat you accept and not on the gear ratio.",
+      "start": "Read it after the thesis and the Wensing paper. It is the first post of a planned series, so check the blog for later parts.",
+      "verified": "firecrawl 2026-12-20: title matched, dated 2026-03-12; author confirmed by the Blog Migration post on his old blog (build-its-inprogress.blogspot.com)"
+    }
+  ]
+}

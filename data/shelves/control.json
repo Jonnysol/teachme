@@ -1,0 +1,79 @@
+{
+  "id": "control",
+  "name": "Control: what FRC teams know",
+  "why": "FRC students get a motor-driven arm to its target fast and without overshoot by predicting the voltage it needs and letting a small feedback loop fix the rest, and each joint of your arms is the same problem.",
+  "items": [
+    {
+      "title": "Advanced Controls (WPILib documentation)",
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/index.html",
+      "kind": "docs",
+      "source": "WPILib and FIRST",
+      "year": 2026,
+      "length": "about 50 short pages",
+      "level": "core",
+      "why": "The pages FRC students learn from: feedforward, PID, motion profiles, system identification and state-space control, each short, with simulations you tune in the browser.",
+      "start": "Advanced Controls Introduction, then its page Tuning a Vertical Arm Position Controller (https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-vertical-arm.html). The simulation there shows why an arm under gravity needs feedforward and feedback together.",
+      "verified": "firecrawl 2026-12-20: title matched; 53 pages in the section, copyright 2026; the vertical arm page and its simulation opened"
+    },
+    {
+      "title": "2015 FIRST World Championships Conference - Motion Planning & Control in FRC",
+      "url": "https://www.youtube.com/watch?v=8319J1BEHwM",
+      "kind": "video",
+      "source": "Mentors from FRC Teams 254 and 971 (Team 254 channel)",
+      "year": 2015,
+      "length": "59 min",
+      "level": "core",
+      "why": "In one hour, three mentors from Teams 254 and 971 show how they plan a move first (a path, then a timed trajectory), drive it with feedforward, and use feedback only for the small error that is left.",
+      "start": "Proportional control and where it falls short from about 12:30. Paths, trajectories and motion profiles from about 17:30. Feedforward with feedback on top from about 41:30.",
+      "verified": "firecrawl 2026-12-20: title and channel matched, length 3542 s (59:02), published 2015-04-30; linked from team254.com/resources; timestamps read from the auto-captions"
+    },
+    {
+      "title": "Controls Engineering in the FIRST Robotics Competition",
+      "url": "https://file.tavsys.net/control/controls-engineering-in-frc.pdf",
+      "kind": "book",
+      "source": "Tyler Veness",
+      "year": 2026,
+      "length": "book, 376 pages",
+      "level": "deep",
+      "why": "A free textbook written for FRC students that goes from PID to state-space control, Kalman filters, system identification and trajectory optimization, with an elevator, a flywheel and a single-jointed arm as the worked examples.",
+      "start": "Chapters 1 to 3 (control system basics, PID controllers, application advice). Then chapter 6 for the state-space models of the elevator, flywheel and arm, and appendix C on feedforwards. Source and updates: https://github.com/calcmogul/controls-engineering-in-frc",
+      "verified": "firecrawl 2026-12-20: title and author matched; PDF opened, 376 pages, built 2026-12-04, CC BY-SA 4.0"
+    },
+    {
+      "title": "Understanding PID Control (MATLAB Tech Talks)",
+      "url": "https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y",
+      "kind": "video",
+      "source": "Brian Douglas, MathWorks",
+      "year": 2018,
+      "length": "7 videos, 86 min",
+      "level": "core",
+      "why": "Covers the parts of PID that decide whether it works on real hardware: integrator windup, noise in the derivative, tuning from a model, and cascaded loops, the structure used inside motor drives.",
+      "start": "Part 2 (Anti-windup for PID control) and part 3 (Noise Filtering in PID Control), then part 7 (Important PID Concepts) for cascaded loops and discrete-time PID.",
+      "verified": "firecrawl 2026-12-20: playlist owner MATLAB, 7 videos, 86 min in total; the MathWorks series page names Brian Douglas, part 1 published 2018-05-31"
+    },
+    {
+      "title": "Control Bootcamp",
+      "url": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m",
+      "kind": "course",
+      "source": "Steve Brunton, University of Washington",
+      "year": 2017,
+      "length": "39 videos, 8.7 h",
+      "level": "deep",
+      "why": "A full modern control course in short lectures: state-space models, controllability, LQR, the Kalman filter, LQG, the limits of robustness and MPC, with an inverted pendulum on a cart as the running example.",
+      "start": "Control Bootcamp: Overview (20 min), then go in order. Videos 12 to 14 do pole placement and LQR for the inverted pendulum on a cart.",
+      "verified": "firecrawl 2026-12-20: playlist owner Steve Brunton, 39 videos, first video published 2017-01-23; total length 8.7 h from yt-dlp"
+    },
+    {
+      "title": "Underactuated Robotics: Algorithms for Walking, Running, Swimming, Flying, and Manipulation",
+      "url": "https://underactuated.mit.edu/",
+      "kind": "book",
+      "source": "Russ Tedrake, MIT",
+      "year": 2024,
+      "length": "online book, 21 chapters + lecture videos",
+      "level": "frontier",
+      "why": "MIT's graduate course notes for where control goes after PID and LQR on one joint: nonlinear dynamics, trajectory optimization, state estimation and imitation learning, built up from a pendulum.",
+      "start": "Chapter 1, then chapter 2 (The Simple Pendulum), chapter 8 (Linear Quadratic Regulators) and chapter 10 (Trajectory Optimization). Lecture videos are linked at the top of the notes.",
+      "verified": "firecrawl 2026-12-20: title matched; author and chapter list read from the page, 21 chapters, notes dated 2024 (MIT Spring 2024 course)"
+    }
+  ]
+}

@@ -115,7 +115,7 @@ $('lessons').innerHTML=lh;
 
 /* filters */
 const kinds=[...new Set(items.map(i=>i.kind))];let kind='all',query='';
-$('kinds').innerHTML=['all',...kinds].map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${k==='all'?'All':k[0].toUpperCase()+k.slice(1)+'s'}</button>`).join('');
+$('kinds').innerHTML=['all',...kinds].map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${k==='all'?'All':k[0].toUpperCase()+k.slice(1)+(k.endsWith('s')?'':'s')}</button>`).join('');
 $('kinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;[...$('kinds').children].forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
 $('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
 

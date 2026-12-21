@@ -1,0 +1,79 @@
+{
+  "id": "making",
+  "name": "3D printing & making: what printer kids know",
+  "why": "Your enclosures and arm parts are printed, and this shelf is what skilled hobbyists know about tuning a printer, designing a part so it prints strong and to size, and picking the material.",
+  "items": [
+    {
+      "title": "Ellis' Print Tuning Guide",
+      "url": "https://ellis3dp.com/Print-Tuning-Guide/",
+      "kind": "docs",
+      "source": "Andrew Ellis",
+      "year": 2025,
+      "length": "62 short pages",
+      "level": "core",
+      "why": "One guide that takes a printer from stock to tuned, with a test and a method for each setting that matters (extruder calibration, first layer, pressure advance, extrusion multiplier, cooling, retraction) and a section on common bad advice.",
+      "start": "Before We Begin, then the Tuning section from the top: extruder calibration, first layer squish, pressure advance, extrusion multiplier.",
+      "verified": "firecrawl 2026-12-20: site title matched; 62 pages in the navigation; source repository (AndrewEllis93/Print-Tuning-Guide) last pushed 2025-03-14"
+    },
+    {
+      "title": "Design for 3D-Printing",
+      "url": "https://blog.rahix.de/design-for-3d-printing/",
+      "kind": "article",
+      "source": "Rahix (blog.rahix.de)",
+      "year": 2025,
+      "length": "about 13,000 words, 66 pictures",
+      "level": "core",
+      "why": "Design rules for printed parts in one article, each with the reason behind it: put layers along the load path, design fits and crush ribs for real tolerances, and add threads, inserts and dowel pins properly.",
+      "start": "Section 1 (Designing for Part Strength) and section 2 (Manufacturing Tolerance and Part Finish), then section 5 on threads, inserts and dowel pins. The checklist at the end is the short version.",
+      "verified": "firecrawl 2026-12-20: title and site matched, published 2025-05-04; about 13,000 words, 66 images"
+    },
+    {
+      "title": "Strength Tests (CNC Kitchen playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLEOQTmIWJ_rncRcWmjQIvMKFAeM071CXM",
+      "kind": "video",
+      "source": "Stefan Hermann, CNC Kitchen",
+      "year": 2026,
+      "length": "55 videos, 12.6 h",
+      "level": "frontier",
+      "why": "He prints test parts, breaks them and shows the numbers, so advice about orientation, extrusion width, cooling, inserts and annealing gets measured instead of repeated, including new slicing methods such as brick layers.",
+      "start": "Stop Printing Flat: The 45° Secret for Stronger Parts (17 min); HELICOIL®, Threaded Insert or Embedded Nut in 3D Prints? (16 min); Strong 3D prints through ANNEALING, but... Part 1: PLA (14 min); Brick Layers - Why did no one do this before? (11 min).",
+      "verified": "firecrawl 2026-12-20: playlist owner CNC Kitchen, 55 videos; the four start videos are in it with these lengths; newest video is from 2026-03-28; total length 12.6 h from yt-dlp"
+    },
+    {
+      "title": "Filament Material Guide",
+      "url": "https://help.prusa3d.com/filament-material-guide",
+      "kind": "tool",
+      "source": "Prusa Research (Prusa Knowledge Base)",
+      "year": null,
+      "length": "table of 149 filaments + articles",
+      "level": "core",
+      "why": "One table that puts print settings next to the numbers that decide whether a part survives: heat deflection temperature, impact toughness, yield strength, UV resistance and whether it needs an enclosure.",
+      "start": "Compare your current filament with two alternatives on heat deflection temperature and impact toughness, then open the linked article for each.",
+      "verified": "firecrawl 2026-12-20: title and site matched; 149 filaments in the table; the page shows no date, so year is left empty"
+    },
+    {
+      "title": "Resonance Compensation (Klipper documentation)",
+      "url": "https://www.klipper3d.org/Resonance_Compensation.html",
+      "kind": "docs",
+      "source": "Klipper project (klipper3d.org)",
+      "year": 2026,
+      "length": "about 4,400 words",
+      "level": "deep",
+      "why": "Klipper's own explanation of input shaping, an open-loop method that cancels ringing by reshaping the motion command, which works the same way on any machine that rings after a fast move, including a robot arm.",
+      "start": "The intro and Tuning sections, then Technical details for the table of shapers. Then two companion pages: Pressure Advance (https://www.klipper3d.org/Pressure_Advance.html) and Kinematics (https://www.klipper3d.org/Kinematics.html), which explains the trapezoid velocity profile and look-ahead.",
+      "verified": "firecrawl 2026-12-20: title matched; page source last changed 2026-04-28; both companion pages opened"
+    },
+    {
+      "title": "Building Prototypes (18-part series)",
+      "url": "https://www.youtube.com/playlist?list=PLSGA1wWSdWaTXNhz_YkoPADUUmF1L5x2F",
+      "kind": "video",
+      "source": "Dan Gelbart",
+      "year": 2013,
+      "length": "18 videos, 5.8 h",
+      "level": "deep",
+      "why": "Shop lessons on making accurate prototypes fast in sheet metal and plastic (waterjet, bending, spot welding, flexures, enclosures), the design-for-manufacture sense that printing alone does not teach.",
+      "start": "Part 8 Enclosures (34 min), part 10 Flexures (13 min) and part 18 Design (23 min). Then part 17 High Accuracy (28 min).",
+      "verified": "firecrawl 2026-12-20: playlist owner Dan Gelbart; 23 videos, of which the first 18 are the series, 5.8 h; part 1 uploaded 2013-02-04"
+    }
+  ]
+}
